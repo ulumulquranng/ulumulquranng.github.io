@@ -1,5 +1,5 @@
 // يحفظ واجهة التطبيق (الصفحة والأيقونات) ليفتح سريعاً؛ والتطبيق نفسه يُحمَّل دائماً من الإنترنت بآخر نسخة
-var CACHE = 'ulum-shell-v1';
+var CACHE = 'ulum-shell-v2';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'favicon-64.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
