@@ -56,7 +56,9 @@
   var cached = null; try { cached = localStorage.getItem(KEY); } catch (e) {}
   if (cached) {
     var t0 = Date.now();
-    show(cached);
+    // تُكتب الواجهة بعد انتهاء قراءة هذه الصفحة؛ فالكتابة أثناءها تُلحق الواجهة بصفحة الانتظار بدل أن تحل محلها
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { show(cached); }, 0); });
+    else setTimeout(function () { show(cached); }, 0);
     // إن صدر تحديث: يُعرض فوراً إن وصل في الثواني الأولى، وإلا ففي الفتح القادم
     fetchUI().then(function (t) {
       if (t === cached) return;
